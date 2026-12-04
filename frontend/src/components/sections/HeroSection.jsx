@@ -6,17 +6,24 @@ import RotatingText from "../ui/RotatingText.jsx";
 import PixelSwap from "../ui/PixelSwap.jsx";
 import BlurText from "../ui/BlurText.jsx";
 
-
 export function HeroSection() {
   const [activeService, setActiveService] = useState(0);
   const isCourses = activeService === 2;
   return (
     <section id="hero" className="section hero" aria-labelledby="hero-title">
-      <div className="hero-atmosphere" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="status-label mono"><span className="pulse" aria-hidden="true" />INDEPENDENT TECHNOLOGY STUDIO · AI × ENGINEERING</p>
-        <h1 id="hero-title" className="hero-title hero-title-rotating" aria-label="We provide website building, app development, and courses.">
-          <span key={isCourses ? "provide" : "do"} className="hero-static-line hero-static-line-enter">{isCourses ? "WE PROVIDE" : "WE DO"}</span>
+        <p className="status-label mono">
+          <span className="pulse" aria-hidden="true" />
+          INDEPENDENT TECHNOLOGY STUDIO · AI × ENGINEERING
+        </p>
+        <h1
+          id="hero-title"
+          className="hero-title hero-title-rotating"
+          aria-label="We provide website building, app development, and courses."
+        >
+          <span key={isCourses ? "provide" : "do"} className="hero-static-line hero-static-line-enter">
+            {isCourses ? "WE PROVIDE" : "WE DO"}
+          </span>
           <RotatingText
             texts={["WEBSITE BUILDING", "APP DEVELOPMENT", "COURSES"]}
             onNext={setActiveService}
@@ -31,10 +38,24 @@ export function HeroSection() {
             transition={{ type: "spring", damping: 30, stiffness: 400 }}
           />
         </h1>
-        <p className="hero-sub"><BlurText text="From standout websites and powerful apps to practical courses, we help people and businesses turn ideas into reality." className="hero-blur-copy" animateBy="words" duration={0.48} /></p>
+        <p className="hero-sub">
+          <BlurText
+            text="From standout websites and powerful apps to practical courses, we help people and businesses turn ideas into reality."
+            className="hero-blur-copy"
+            animateBy="words"
+            duration={0.48}
+          />
+        </p>
         <div className="hero-actions">
-          <Button onClick={() => scrollToId("contact")}>Let's Build Something <ArrowRight size={16} /></Button>
-          <Button variant="ghost" onClick={() => scrollToId("work")}>Explore Our Work</Button>
+          <Button onClick={() => scrollToId("contact")}>
+            Let's Build Something <ArrowRight size={16} />
+          </Button>
+          <Button variant="ghost" to="/courses">
+            Explore Courses
+          </Button>
+          <Button variant="ghost" onClick={() => scrollToId("work")}>
+            Explore Our Work
+          </Button>
         </div>
         <div className="hero-pixel-showcase">
           <p className="hero-pixel-label mono">A QUICK LOOK · CLICK TO TRANSFORM</p>
@@ -98,7 +119,10 @@ export function HeroSection() {
           <span className="hero-pixel-hint">Tap or click the preview to reveal the next side.</span>
         </div>
       </div>
-      <button className="scroll-cue mono" onClick={() => scrollToId("services")} aria-label="Scroll to services"><span className="cue-line" aria-hidden="true" />SCROLL</button>
+      <button className="scroll-cue mono" onClick={() => scrollToId("services")} aria-label="Scroll to services">
+        <span className="cue-line" aria-hidden="true" />
+        SCROLL
+      </button>
     </section>
   );
 }

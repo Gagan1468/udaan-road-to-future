@@ -8,13 +8,16 @@ import { SceneProvider } from "./app/SceneContext.jsx";
 import "./styles.css";
 import "./styles/site.css";
 import "./styles/enhancements.css";
+import "./styles/new-udaan-theme.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <SceneProvider><App /></SceneProvider>
+          <SceneProvider>
+            <App />
+          </SceneProvider>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

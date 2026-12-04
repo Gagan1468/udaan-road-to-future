@@ -4,7 +4,6 @@ import { useScene } from "../app/SceneContext.jsx";
 import { useActiveSection } from "../hooks/useActiveSection.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { SECTION_IDS, scrollToId } from "../lib/navigation.js";
-import { SceneLayer } from "../components/three/SceneLayer.jsx";
 import { HeroSection } from "../components/sections/HeroSection.jsx";
 import { TechHighlights } from "../components/sections/TechHighlights.jsx";
 import { ServicesSection } from "../components/sections/ServicesSection.jsx";
@@ -23,7 +22,10 @@ export default function Home() {
   const [service, setService] = useState("");
 
   useActiveSection(SECTION_IDS, setSection);
-  useEffect(() => { setSection("hero"); return () => setSection(null); }, [setSection]);
+  useEffect(() => {
+    setSection("hero");
+    return () => setSection(null);
+  }, [setSection]);
 
   // /#services style links (from the footer or other pages) scroll once the page has rendered.
   useEffect(() => {
@@ -31,27 +33,26 @@ export default function Home() {
     const id = location.hash.slice(1);
     const t = setTimeout(() => scrollToId(id), 60);
     return () => clearTimeout(t);
-  }, [location.hash, location.key]);
+  }, [location.hash]);
 
-  const onEnquire = useCallback((s) => { setService(s); scrollToId("contact"); }, []);
+  const handleInquire = useCallback((serviceName) => {
+    setService(serviceName);
+    scrollToId("contact");
+  }, []);
 
   return (
-    <>
-      <SceneLayer />
-      <ClickSpark>
-      <main id="main" className="home" tabIndex={-1}>
+    <ClickSpark>
+      <main>
         <HeroSection />
         <TechHighlights />
-        <ServicesSection onEnquire={onEnquire} />
+        <ServicesSection onInquire={handleInquire} />
         <WorkSection />
         <ProcessSection />
-        <ProductsSection onEnquire={onEnquire} />
+        <ProductsSection />
         <CoursesSection />
         <AboutSection />
-        <ContactSection service={service} />
-        <div className="home-bottom-blur" aria-hidden="true" />
+        <ContactSection prefilledService={service} />
       </main>
-      </ClickSpark>
-    </>
+    </ClickSpark>
   );
 }
