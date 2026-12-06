@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { Navbar } from "../components/layout/Navbar.jsx";
 import { Footer } from "../components/layout/Footer.jsx";
 import { ErrorBoundary } from "../components/ui/ErrorBoundary.jsx";
@@ -20,6 +21,7 @@ export default function App() {
       <Navbar />
       <ErrorBoundary><AppRoutes /></ErrorBoundary>
       <Footer />
+      <Analytics />
     </>
   );
 }
