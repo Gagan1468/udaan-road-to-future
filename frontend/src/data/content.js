@@ -3,7 +3,8 @@
 
 export const SERVICES = [
   { id: "ai", enquiry: "AI & Intelligent Agents", title: "AI & Intelligent Agents", lead: "Systems that reason over your data and take action.",
-    points: ["Custom AI integrations", "Workflow automation", "Business-specific AI assistants", "API and model integrations"] },
+    points: ["Custom AI integrations", "Workflow automation", "Business-specific AI assistants", "API and model integrations"],
+    toolLabel: "Try Permetra (Live AI Tool)", toolHref: "https://permetra.vercel.app" },
   { id: "digital", enquiry: "Digital Experiences", title: "Digital Experiences", lead: "Interfaces people remember and can actually use.",
     points: ["Premium websites", "Interactive 3D experiences", "Modern web applications", "Product interfaces and dashboards"] },
   { id: "engineering", enquiry: "Engineering & Automation", title: "Engineering & Automation", lead: "The backend that keeps the front end honest.",
@@ -12,6 +13,8 @@ export const SERVICES = [
 
 // "real" = exists in this repository today. Concepts are labelled as such on the page.
 export const WORK = [
+  { id: "permetra", kind: "real", name: "Permetra", category: "AI & Intelligent Agents · Engineering", href: "https://permetra.vercel.app",
+    text: "AI-first-pass plan-review platform for building permit offices: extracts dimensions from PDF plan sets, evaluates code rules, and drafts human-approved correction letters." },
   { id: "rtf", kind: "real", name: "Road to Future", category: "Digital Experiences · Engineering", to: "/courses/road-to-future",
     text: "Udaan's course platform: account sign-up with Google or email, course registration linked to each account, and an admin dashboard with search and CSV/JSON export. Built on React, FastAPI and PostgreSQL." },
   { id: "c1", kind: "concept", name: "Operations Assistant", category: "AI & Intelligent Agents",
@@ -30,6 +33,7 @@ export const PROCESS = [
 // CONFIRM: the repository contains no product other than the course platform. Statuses below are
 // deliberately conservative. Edit this list when real products exist.
 export const PRODUCTS = [
+  { id: "permetra", name: "Permetra", status: "Available", text: "AI-first-pass building permit plan-review tool with page-level evidence citations, uncertainty flagging, and SHA-256 audit trails.", cta: { label: "Open Permetra", href: "https://permetra.vercel.app" } },
   { id: "courses", name: "Udaan Courses", status: "Available", text: "Practical AI learning for students. Road to Future registration is open now.", cta: { label: "View courses", to: "/courses" } },
   { id: "next", name: "Next product", status: "To be announced", text: "We haven't announced our next product yet. If you want to be told when we do, say so in the form and we'll note it.", cta: { label: "Ask for early access", section: "contact", service: "Early access" } },
 ];

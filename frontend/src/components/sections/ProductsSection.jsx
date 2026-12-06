@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PRODUCTS } from "../../data/content.js";
 import { SectionHeading } from "../ui/SectionHeading.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
@@ -16,9 +16,13 @@ function ProductCard({ p, onEnquire }) {
         <div className="product-top"><span className={`status-pill ${live ? "is-live" : ""}`}>{p.status}</span></div>
         <h3>{p.name}</h3>
         <p>{p.text}</p>
-        {p.cta.to
-          ? <Link className="link-cta" to={p.cta.to}>{p.cta.label} <ArrowRight size={15} /></Link>
-          : <button className="link-cta" onClick={() => onEnquire(p.cta.service)}>{p.cta.label} <ArrowRight size={15} /></button>}
+        {p.cta.href ? (
+          <a className="link-cta" href={p.cta.href} target="_blank" rel="noopener noreferrer">{p.cta.label} <ArrowUpRight size={15} /></a>
+        ) : p.cta.to ? (
+          <Link className="link-cta" to={p.cta.to}>{p.cta.label} <ArrowRight size={15} /></Link>
+        ) : (
+          <button className="link-cta" onClick={() => onEnquire(p.cta.service)}>{p.cta.label} <ArrowRight size={15} /></button>
+        )}
       </SpotlightCard>
     </AnimatedContent>
   );

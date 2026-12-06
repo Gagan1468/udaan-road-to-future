@@ -22,12 +22,22 @@ function Card({ w }) {
       <Preview kind={w.kind} id={w.id} />
       <div className="work-body">
         <span className="mono">{w.category}</span>
-        <h3>{w.name}{w.to && <ArrowUpRight size={18} />}</h3>
+        <h3>{w.name}{(w.to || w.href) && <ArrowUpRight size={18} />}</h3>
         <p>{w.text}</p>
       </div>
     </>
   );
-  return <article className="work-card reveal" ref={ref}>{w.to ? <Link to={w.to} aria-label={`${w.name} — view details`}>{inner}</Link> : <div>{inner}</div>}</article>;
+  return (
+    <article className="work-card reveal" ref={ref}>
+      {w.href ? (
+        <a href={w.href} target="_blank" rel="noopener noreferrer" aria-label={`${w.name} — open live tool`}>{inner}</a>
+      ) : w.to ? (
+        <Link to={w.to} aria-label={`${w.name} — view details`}>{inner}</Link>
+      ) : (
+        <div>{inner}</div>
+      )}
+    </article>
+  );
 }
 
 export function WorkSection() {
