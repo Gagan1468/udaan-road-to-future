@@ -5,6 +5,7 @@ import { Button } from "../ui/Button.jsx";
 import { ErrorMessage } from "../ui/ErrorMessage.jsx";
 import { SectionHeading } from "../ui/SectionHeading.jsx";
 import { scrollToId } from "../../lib/navigation.js";
+import { SUPPORT_EMAIL, BUSINESS_EMAIL } from "../../data/content.js";
 import emailjs from "@emailjs/browser";
 
 const SERVICES = ["AI & Intelligent Agents", "Digital Experiences", "Engineering & Automation", "Early access", "Something else"];
@@ -129,6 +130,11 @@ async function submit(e) {
         <aside className="contact-aside">
           <p className="mono">PREFER TO BROWSE FIRST?</p>
           <Button variant="ghost" onClick={() => scrollToId("services")}>Explore Our Services</Button>
+          <div style={{ marginTop: "18px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
+            <p className="mono" style={{ marginBottom: "2px" }}>DIRECT EMAIL</p>
+            <a href={`mailto:${SUPPORT_EMAIL}`}>Support: {SUPPORT_EMAIL}</a>
+            <a href={`mailto:${BUSINESS_EMAIL}`}>Business: {BUSINESS_EMAIL}</a>
+          </div>
           <p className="fine">Your message is stored securely and used only to reply to you.</p>
         </aside>
       </div>

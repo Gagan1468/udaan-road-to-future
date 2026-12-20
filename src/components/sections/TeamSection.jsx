@@ -19,7 +19,7 @@ export function TeamSection() {
             <span className="team-art-orbit" /><span className="team-character-mark">{person.initials}</span><span className="team-character-silhouette" aria-hidden="true">✦</span><span className="team-art-label">{person.character}</span>
             <span className="team-spark"><Sparkles size={18} /></span>
           </div>
-          <div className="team-card-copy"><p className="team-role">{person.role}</p><h3>{person.name}</h3><p>{person.description}</p><a href={`mailto:hello@udaan.tech?subject=${encodeURIComponent(`Connect with ${person.name}`)}`}><Mail size={15} /> Connect</a></div>
+          <div className="team-card-copy"><p className="team-role">{person.role}</p><h3>{person.name}</h3><p>{person.description}</p><a href={`mailto:support@udaantechsolutions.me?cc=buisness.udaan@gmail.com&subject=${encodeURIComponent(`Connect with ${person.name}`)}`}><Mail size={15} /> Connect</a></div>
         </article>
       </BorderGlow>)}
     </div>

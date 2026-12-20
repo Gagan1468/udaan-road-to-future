@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Github } from "lucide-react";
-import { GITHUB_URL, PRODUCTS } from "../../data/content.js";
+import { GITHUB_URL, PRODUCTS, SUPPORT_EMAIL, BUSINESS_EMAIL } from "../../data/content.js";
 import { scrollToId } from "../../lib/navigation.js";
 
 export function Footer() {
@@ -29,6 +29,10 @@ export function Footer() {
           </Link>
           <p>An independent technology studio building AI systems, intelligent agents, and digital experiences for ambitious businesses.</p>
           <a className="social" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="Udaan on GitHub (opens in a new tab)"><Github size={16} /> GitHub</a>
+          <div style={{ marginTop: "10px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px" }}>
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+          </div>
         </div>
         <nav aria-label="Services"><h3>Services</h3>
           <ul><li>{sec("services", "AI & Intelligent Agents")}</li><li>{sec("services", "Digital Experiences")}</li><li>{sec("services", "Engineering & Automation")}</li><li>{sec("work", "Selected work")}</li></ul>

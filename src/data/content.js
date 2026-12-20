@@ -1,6 +1,9 @@
 // All homepage copy that describes the business lives here so it can be corrected without touching components.
 // Only claims that are true for this repository are made. Items marked CONFIRM need the owner's input.
 
+export const SUPPORT_EMAIL = "support@udaantechsolutions.me";
+export const BUSINESS_EMAIL = "buisness.udaan@gmail.com";
+
 export const SERVICES = [
   { id: "ai", enquiry: "AI & Intelligent Agents", title: "AI & Intelligent Agents", lead: "Systems that reason over your data and take action.",
     points: ["Custom AI integrations", "Workflow automation", "Business-specific AI assistants", "API and model integrations"],
